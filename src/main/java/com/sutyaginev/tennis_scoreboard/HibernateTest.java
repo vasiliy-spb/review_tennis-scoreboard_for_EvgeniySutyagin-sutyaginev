@@ -6,6 +6,7 @@ import com.sutyaginev.tennis_scoreboard.model.Player;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.dao.DataIntegrityViolationException;
 
+// Неиспользуемый в приложении код стоит удалять перед коммитом.
 public class HibernateTest {
     public static void main(String[] args) {
 //        Configuration configuration = new Configuration().addAnnotatedClass(Player.class);

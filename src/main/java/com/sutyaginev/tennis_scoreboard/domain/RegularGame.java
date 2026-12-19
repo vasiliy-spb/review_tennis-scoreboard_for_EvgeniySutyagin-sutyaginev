@@ -8,11 +8,14 @@ import java.util.Optional;
 
 public class RegularGame {
 
+    // В гейме всего две стороны — создавать Map для сопоставления их со счётом избыточно.
+        // Можно просто хранить два поля для счёта каждой стороны.
     private final Map<Side, RegularGamePoint> points = new EnumMap<>(Map.of(
             Side.FIRST, RegularGamePoint.ZERO,
             Side.SECOND, RegularGamePoint.ZERO)
     );
 
+    // Можно просто getPoints
     public Optional<RegularGamePoint> getSidePoints(Side side) {
         Objects.requireNonNull(side, "Side can't be null");
 
@@ -23,6 +26,7 @@ public class RegularGame {
         return Optional.of(points.get(side));
     }
 
+    // Можно просто addPointTo
     public void addPointToSide(Side side) {
         Objects.requireNonNull(side, "Side can't be null");
         checkIsFinished();
@@ -31,12 +35,16 @@ public class RegularGame {
         RegularGamePoint sidePoint = points.get(side);
         RegularGamePoint oppositePoint = points.get(opposite);
 
+        // Сложные и составные условия в if ухудшают читаемость кода. Лучше выносить такие условия
+            // в отдельный private-метод с понятным названием, которое описывает бизнес-правило.
         if (sidePoint == RegularGamePoint.FORTY && oppositePoint.isLessThanForty() ||
                 sidePoint == RegularGamePoint.ADVANTAGE) {
             points.put(side, RegularGamePoint.WON);
             return;
         }
 
+        // Сложные и составные условия в if ухудшают читаемость кода. Лучше выносить такие условия
+            // в отдельный private-метод с понятным названием, которое описывает бизнес-правило.
         if (sidePoint == RegularGamePoint.FORTY && oppositePoint == RegularGamePoint.FORTY) {
             points.put(side, RegularGamePoint.ADVANTAGE);
             return;

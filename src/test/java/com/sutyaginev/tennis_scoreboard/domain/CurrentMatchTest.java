@@ -135,11 +135,25 @@ class CurrentMatchTest {
 
     @Test
     void constructorAcceptsMaximumLengthNameAfterTrimming() {
+
+        // В таком духе читалось бы лучше и было более устойчиво к опечаткам:
+        /*
+        private static final int MAX_PLAYER_NAME_LENGTH = 50;
+        String maxLengthName = "a".repeat(MAX_PLAYER_NAME_LENGTH);
+        // Дальше можно добавить пробелы по краям и передать имя в конструктор.
+         */
         currentMatch = new CurrentMatch(" Aaaaaaaaaabbbbbbbbbbccccccccccddddddddddeeeeeeeeee ", "Vera");
     }
 
     @Test
     void constructorRejectsNameExceedingMaximumLengthAfterTrimming() {
+
+        // По аналогии с предыдущим методом:
+        /*
+        private static final int MAX_PLAYER_NAME_LENGTH = 50;
+        String maxLengthName = "a".repeat(MAX_PLAYER_NAME_LENGTH + 1);
+        // Дальше можно добавить пробелы по краям и передать имя в конструктор.
+         */
         assertThrows(IllegalArgumentException.class, () ->
                 currentMatch = new CurrentMatch(" Aaaaaaaaaabbbbbbbbbbccccccccccddddddddddeeeeeeeeeef ", "Vera"));
     }

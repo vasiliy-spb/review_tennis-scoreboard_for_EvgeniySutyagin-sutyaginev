@@ -10,11 +10,23 @@
     <version>1.0-SNAPSHOT</version>
 
     <properties>
+        <!-- Версию Java можно вынести в properties: -->
+        <!--        <java.version>21</java.version>-->
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
+
+        <!-- Версии зависимостей (особенно повторяющиеся) тоже лучше вынести в properties -->
+
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
+    <!-- Автосгенерированные комментарии с mvnrepository.com стоит удалять перед коммитом — они замусоривают pom.xml -->
+
+    <!-- Где-то зависимости объявлены с <scope>compile</scope>, а где-то вообще без указания scope.
+            В Maven compile — это scope по умолчанию, поэтому его можно не указывать явно. -->
+
+    <!-- Файл конфигурации удобнее читать, когда зависимости в нём расположены в порядке важности для проекта,
+          по алфавиту или сгруппированы по слою/назначению -->
     <dependencies>
         <!-- Source: https://mvnrepository.com/artifact/org.junit.jupiter/junit-jupiter-engine -->
         <dependency>
@@ -44,6 +56,11 @@
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-webmvc</artifactId>
+
+            <!-- Разные версии модулей Spring: spring-webmvc подключён версии 7.0.9, а spring-orm — 7.0.11.
+                    Смешивание минорных версий модулей одного фреймворка может приводить к конфликтам транзитивных зависимостей
+                    или ошибкам в рантайме.
+                    Стоит вынести версию в properties и использовать её для всех артефактов org.springframework. -->
             <version>7.0.9</version>
             <scope>compile</scope>
         </dependency>
@@ -89,6 +106,7 @@
 
         <!-- Source: https://mvnrepository.com/artifact/jakarta.el/jakarta.el-api -->
         <dependency>
+            <!-- В Tomcat 10+ уже есть своя реализация EL в контейнере, поэтому стоит указать <scope>provided</scope> -->
             <groupId>jakarta.el</groupId>
             <artifactId>jakarta.el-api</artifactId>
             <version>6.0.1</version>

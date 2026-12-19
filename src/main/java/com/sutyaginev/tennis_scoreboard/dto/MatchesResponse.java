@@ -4,8 +4,12 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 import java.util.List;
 
+// В DTO без наследования, где поля в коде уже записаны в логичном порядке, @JsonPropertyOrder можно не использовать.
 @JsonPropertyOrder({"matches", "currentPage", "totalPages"})
 public class MatchesResponse {
+
+    // Этот класс может быть record-ом.
+
     private final List<MatchDTO> matches;
     private final int currentPage;
     private final long totalPages;

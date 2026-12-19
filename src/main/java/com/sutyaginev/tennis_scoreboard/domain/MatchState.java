@@ -3,6 +3,9 @@ package com.sutyaginev.tennis_scoreboard.domain;
 import java.util.Optional;
 
 public class MatchState {
+
+    // Этот класс может быть record-ом.
+
     private final RegularGamePoint firstSidePoints;
     private final RegularGamePoint secondSidePoints;
     private final Integer firstSideTieBreakPoints;

@@ -2,8 +2,12 @@ package com.sutyaginev.tennis_scoreboard.dto;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
+// В DTO без наследования, где поля в коде уже записаны в логичном порядке, @JsonPropertyOrder можно не использовать.
 @JsonPropertyOrder({"name", "points", "games", "sets", "tieBreakPoints"})
 public class PlayerScoreResponse {
+
+    // Этот класс может быть record-ом.
+
     private final String name;
     private final String points;
     private final int games;

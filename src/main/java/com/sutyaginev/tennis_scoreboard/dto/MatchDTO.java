@@ -1,6 +1,9 @@
 package com.sutyaginev.tennis_scoreboard.dto;
 
 public class MatchDTO {
+
+    // Этот класс может быть record-ом.
+
     private final String firstPlayerName;
     private final String secondPlayerName;
     private final String winnerName;

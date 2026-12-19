@@ -1,6 +1,9 @@
 package com.sutyaginev.tennis_scoreboard.dto;
 
 public class MatchScoreResponse {
+
+    // Этот класс может быть record-ом.
+
     private final PlayerScoreResponse firstPlayer;
     private final PlayerScoreResponse secondPlayer;
     private final String winnerName;
